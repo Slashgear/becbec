@@ -1,8 +1,8 @@
 # Bannière d'information — mettre active: true pour afficher
 banner:
   active: true
-  message: "A partir du 1er novembre nous ouvrirons tous les lundis de 8:00 à 14:30 !"
-  description: "Réservation conseillée et bonne dalle obligatoire"
+  message: "Becbec adapte ses horaires pour les Fêtes !"
+  description: "Nous serons ouverts les 24, 28 29 et 30 décembre de 8h à 14h30"
 
 name: "Becbec"
 photo: "/photo2.jpg"
