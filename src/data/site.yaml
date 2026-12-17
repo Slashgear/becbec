@@ -1,8 +1,8 @@
 # Bannière d'information — mettre active: true pour afficher
 banner:
   active: true
-  message: "Becbec adapte ses horaires pour les Fêtes !"
-  description: "Nous serons ouverts les 24, 28 29 et 30 décembre de 8h à 14h30"
+  message: "ATTENTION : Becbec adapte ses horaires pour les Fêtes !"
+  description: "Nous serons ouverts les 24, 28, 29 et 30 décembre de 8h à 14h30"
 
 name: "Becbec"
 photo: "/photo2.jpg"
@@ -69,9 +69,9 @@ agenda:
   # active: true pour afficher le bloc agenda sur la page d'accueil
   active: true
   events:
-    - title: "Marché de Noël de Becbec"
-      date: "Dimanche 6 décembre 2026"
-      note: "Idées cadeaux artisanales, boissons chaudes et chants de Noël"
+    - title: "Blintest"
+      date: "Jeudi 21 janvier 2027"
+      note: "Faîtes chauffer vos esgourdes et aiguisez votre culture musicale"
 
 groupe:
   label: "Groupe & privatisation"
