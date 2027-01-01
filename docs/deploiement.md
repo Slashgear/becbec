@@ -1,65 +1,25 @@
 # Déploiement
 
-## Architecture
+Le site est publié sur GitHub Pages par le workflow [`deploy.yml`](../.github/workflows/deploy.yml).
 
-```
-GitHub (Slashgear/becbec)
-        │
-        │  git push → déclenche automatiquement
-        ▼
-Cloudflare Pages
-  bun install && bun run build
-        │
-        ▼
-  becbec.pages.dev  (preview)
-  becbec.fr         (production, une fois le domaine branché)
-```
+- **Sur `main`** : chaque modification construit et publie le site, sans action manuelle.
+- **Sur une pull request** : le site est construit pour vérifier que tout fonctionne, mais il n'est pas publié.
 
-## Déploiement automatique
+Suivre l'avancement : [onglet Actions](https://github.com/Slashgear/becbec/actions/workflows/deploy.yml). Le bouton **Run workflow** permet de relancer une publication.
 
-Chaque `git push` sur la branche `main` déclenche un build et un déploiement automatique sur Cloudflare Pages. Aucune action manuelle nécessaire.
-
-Suivre l'avancement : **dash.cloudflare.com → Workers & Pages → becbec → Deployments**
-
-## Déploiement manuel (sans CI/CD)
+## Construire le site en local
 
 ```bash
 bun install
-bun run build
-./node_modules/.bin/wrangler pages deploy dist/client --project-name becbec --branch main
+bun run build     # génère dist/
+bun run preview   # affiche le résultat
 ```
 
-## Configuration du build (Cloudflare Pages)
-
-| Paramètre | Valeur |
-|-----------|--------|
-| Build command | `bun install && bun run build` |
-| Output directory | `dist/client` |
-| Branch de production | `main` |
-| Node version | 22 |
-
-## Stack technique
+## Outils
 
 | Outil | Rôle |
 |-------|------|
 | [Astro](https://astro.build) | Générateur de site statique |
-| [Bun](https://bun.sh) | Package manager & runtime |
-| [@astrojs/cloudflare](https://docs.astro.build/en/guides/deploy/cloudflare/) | Adapter Cloudflare |
+| [Bun](https://bun.sh) | Gestionnaire de paquets |
 | [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) | Génération du sitemap |
 | [@rollup/plugin-yaml](https://github.com/rollup/plugins/tree/master/packages/yaml) | Import des fichiers YAML |
-
-## Fichiers générés au build
-
-```
-dist/client/
-├── index.html          ← homepage
-├── 404.html            ← page d'erreur
-├── sitemap-index.xml   ← sitemap
-├── sitemap-0.xml
-├── robots.txt
-├── _headers            ← headers de sécurité Cloudflare
-├── favicon.png
-├── favicon.ico
-├── photo.jpg
-└── _astro/             ← assets avec cache immutable
-```

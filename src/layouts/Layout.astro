@@ -12,9 +12,8 @@ const {
   ogImage = "/og-image.jpg",
 } = Astro.props;
 
-const siteUrl = "https://www.becbec.fr";
-const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
-const ogImageURL = new URL(ogImage, siteUrl).href;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageURL = new URL(ogImage, Astro.site).href;
 ---
 
 <!doctype html>

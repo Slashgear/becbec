@@ -270,26 +270,10 @@ bun run build    # génère dist/
 
 ---
 
-## DNS — faire fonctionner `becbec.fr` en plus de `www.becbec.fr`
+## Nom de domaine
 
-Aujourd'hui seul `www.becbec.fr` fonctionne (domaine canonique configuré dans les réglages GitHub Pages, certificat HTTPS approuvé). `becbec.fr` sans le www n'a aucun enregistrement DNS et ne résout pas.
+L'adresse à faire indexer par Google est `www.becbec.fr`. C'est celle qu'indiquent les balises de la page et le sitemap.
 
-Pour activer les deux, ajouter chez le registrar/DNS de `becbec.fr` des enregistrements A pour l'apex, pointant vers les IP de GitHub Pages :
+Pour que `becbec.fr` redirige vers elle, le domaine personnalisé doit être `www.becbec.fr` dans les [réglages GitHub Pages](https://github.com/Slashgear/becbec/settings/pages) du dépôt. C'est ce réglage qui décide du sens de la redirection : le fichier `public/CNAME` est ignoré par GitHub quand le site est publié par un workflow.
 
-```
-becbec.fr.   A   185.199.108.153
-becbec.fr.   A   185.199.109.153
-becbec.fr.   A   185.199.110.153
-becbec.fr.   A   185.199.111.153
-```
-
-Optionnel (IPv6) :
-
-```
-becbec.fr.   AAAA   2606:50c0:8000::153
-becbec.fr.   AAAA   2606:50c0:8001::153
-becbec.fr.   AAAA   2606:50c0:8002::153
-becbec.fr.   AAAA   2606:50c0:8003::153
-```
-
-Comme `www.becbec.fr` reste le domaine canonique côté GitHub Pages, une fois ces enregistrements propagés, GitHub redirige automatiquement `becbec.fr` → `www.becbec.fr` (301) — rien à faire côté code.
+Si l'adresse principale change, mettre aussi à jour `site` dans `astro.config.mjs`, `public/CNAME` et `public/robots.txt`.
