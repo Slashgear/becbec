@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.becbec.fr/sitemap-index.xml
+Sitemap: https://becbec.fr/sitemap-index.xml

@@ -257,7 +257,7 @@ Les champs :
 ## Stack technique
 
 - [Astro 7](https://astro.build) — génération statique
-- [GitHub Pages](https://pages.github.com) — hébergement sur `www.becbec.fr`
+- [GitHub Pages](https://pages.github.com) — hébergement sur `becbec.fr`
 - Bun — package manager
 
 ## Développement local
@@ -272,8 +272,10 @@ bun run build    # génère dist/
 
 ## Nom de domaine
 
-L'adresse à faire indexer par Google est `www.becbec.fr`. C'est celle qu'indiquent les balises de la page et le sitemap.
+L'adresse principale est `becbec.fr`. C'est celle qu'indiquent les balises de la page et le sitemap, et `www.becbec.fr` redirige vers elle.
 
-Pour que `becbec.fr` redirige vers elle, le domaine personnalisé doit être `www.becbec.fr` dans les [réglages GitHub Pages](https://github.com/Slashgear/becbec/settings/pages) du dépôt. C'est ce réglage qui décide du sens de la redirection : le fichier `public/CNAME` est ignoré par GitHub quand le site est publié par un workflow.
+Le sens de la redirection dépend du domaine personnalisé dans les [réglages GitHub Pages](https://github.com/Slashgear/becbec/settings/pages) du dépôt. Le fichier `public/CNAME` est ignoré par GitHub quand le site est publié par un workflow.
+
+> Ne pas inverser la redirection sans précaution : les navigateurs gardent l'ancienne en mémoire, et une partie des habitués verrait une erreur de redirection.
 
 Si l'adresse principale change, mettre aussi à jour `site` dans `astro.config.mjs`, `public/CNAME` et `public/robots.txt`.
