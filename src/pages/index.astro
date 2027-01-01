@@ -5,6 +5,9 @@ import { parseFrenchDate, todayInParis } from '../utils/agenda';
 
 type AgendaEvent = { title: string; date: string; time?: string; note?: string };
 const AGENDA_MAX = 3;
+// Adresses complètes pour les données structurées (domaine défini dans astro.config.mjs)
+const siteUrl = Astro.site?.origin;
+const photoUrl = new URL(site.photo, Astro.site).href;
 // Les événements passés sont retirés au build, puis masqués côté navigateur
 // (le site est statique : il peut rester plusieurs jours sans être reconstruit).
 const today = todayInParis();
@@ -227,8 +230,8 @@ const agendaEvents = ((site.agenda?.events ?? []) as AgendaEvent[])
       "description": site.description,
       "telephone": site.phone,
       "email": site.email,
-      "url": "https://www.becbec.fr",
-      "image": `https://www.becbec.fr${site.photo}`,
+      "url": siteUrl,
+      "image": photoUrl,
       "servesCuisine": "Végétarienne",
       "priceRange": "€€",
       "address": {
